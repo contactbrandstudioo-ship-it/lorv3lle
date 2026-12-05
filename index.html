@@ -58,6 +58,8 @@
     vertical-align:middle;margin-left:.7em;opacity:.8}
   .lead{font-size:1.18rem;color:var(--ink-soft);line-height:1.68}
   .muted{color:var(--ink-soft)}
+  .rose{display:inline-flex;line-height:0;color:var(--gold)}
+  .rose svg{width:1em;height:1em;display:block}
 
   .js .reveal{opacity:0;transform:translateY(22px)}
   .js .reveal.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -231,10 +233,13 @@
   summary{list-style:none;cursor:pointer;padding:1.25rem 3rem 1.25rem 1.5rem;position:relative;
     font-family:var(--fd);font-weight:600;font-size:1.3rem;color:var(--ink)}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";position:absolute;right:1.3rem;top:50%;transform:translateY(-50%);
-    font-family:var(--fs);font-weight:400;font-size:1.4rem;color:var(--gold);transition:transform .25s}
-  details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+  summary::after{content:"";position:absolute;right:1.3rem;top:50%;width:16px;height:16px;
+    transform:translateY(-50%);transition:transform .3s ease;
+    background:no-repeat center/16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b4862b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")}
+  details[open] summary::after{transform:translateY(-50%) rotate(180deg)}
   details .ans{padding:0 1.5rem 1.4rem;color:var(--ink-soft);max-width:76ch}
+  .ans a{color:var(--ink);border-bottom:1px solid var(--line)}
+  .ans a:hover{border-color:var(--gold)}
 
   /* contact */
   .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2.8rem;margin-top:2.6rem}
@@ -321,6 +326,8 @@
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="rose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11.5c-2 0-3.3-1.2-3.3-2.9 0-1.8 1.5-3.1 3.6-3.1 2.4 0 4 1.6 4 3.9 0 2.6-2 4.4-4.8 4.4"/><path d="M8.2 8.8C6.9 9.5 6 10.9 6 12.6c0 3 2.5 5.2 6 5.2s6-2.2 6-5.2c0-1.2-.4-2.3-1.2-3.1"/><path d="M12 17.8V21"/><path d="M12 19.2c-1.2-1.6-3.2-2.2-5.1-1.8.1 1.9 1.5 3.4 3.4 3.6"/><path d="M12 20c1-1.4 2.7-2 4.4-1.6-.1 1.6-1.3 2.9-2.9 3.1"/></symbol></svg>
+
 <header class="nav">
   <div class="wrap nav-inner">
     <a href="#top" class="brand">LORV<b>3</b>LLE</a>
@@ -332,7 +339,7 @@
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="btn btn-gold btn-nav" style="padding:.58rem 1.2rem;min-height:40px;font-size:.82rem;box-shadow:none" href="https://wa.me/33759500966?text=Bonjour%20Love%2C%20je%20souhaite%20r%C3%A9server%20mon%20premier%20%C3%A9change%20offert." target="_blank" rel="noopener">Échange offert</a>
+    <a class="btn btn-gold btn-nav" style="padding:.58rem 1.2rem;min-height:40px;font-size:.82rem;box-shadow:none" href="https://wa.me/33759500966?text=Bonjour%20Love%2C%20je%20souhaite%20r%C3%A9server%20mon%20appel%20d%C3%A9couverte%20offert." target="_blank" rel="noopener">Appel offert</a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navlinks">Menu</button>
   </div>
 </header>
@@ -344,20 +351,21 @@
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div>
+        <span class="rose reveal" style="font-size:1.7rem;color:var(--gold-bright);margin-bottom:.9rem" aria-hidden="true"><svg><use href="#rose"></use></svg></span>
         <p class="role reveal">Faith Coach &amp; Architecte d'impact</p>
         <h1 class="mark reveal d1">LORV<b>3</b>LLE</h1>
         <p class="tagline reveal d1">Ton identité, la clé de ton impact.</p>
-        <p class="promise reveal d2">Guérir, révéler, agir — pour bâtir sur des fondations solides.</p>
+        <p class="promise reveal d2">Révéler, guérir, agir — pour bâtir sur des fondations solides.</p>
         <div class="hero-chips reveal d2">
           <span class="chip">À distance, partout</span>
           <span class="chip">Ouvert à tous</span>
           <span class="chip">Sans engagement</span>
         </div>
         <div class="hero-cta reveal d2">
-          <a class="btn btn-gold" href="https://wa.me/33759500966?text=Bonjour%20Love%2C%20je%20souhaite%20r%C3%A9server%20mon%20premier%20%C3%A9change%20offert." target="_blank" rel="noopener">Réserver mon échange offert <span class="arw">→</span></a>
+          <a class="btn btn-gold" href="https://wa.me/33759500966?text=Bonjour%20Love%2C%20je%20souhaite%20r%C3%A9server%20mon%20appel%20d%C3%A9couverte%20offert." target="_blank" rel="noopener">Réserver mon appel découverte offert <span class="arw">→</span></a>
           <a class="btn btn-ghost-light" href="#apropos">Découvrir</a>
         </div>
-        <p class="wa-note reveal d3">45 min à 1 h · offert · sans engagement</p>
+        <p class="wa-note reveal d3">30 min · offert · sans engagement</p>
       </div>
       <div class="portrait reveal d2" aria-hidden="true">
         <div class="frame">
@@ -377,11 +385,11 @@
   <!-- À PROPOS -->
   <section id="apropos" class="band">
     <div class="wrap">
-      <p class="eyebrow reveal"><span class="n">01</span> À propos</p>
+      <p class="eyebrow reveal"><span class="n">01</span> À propos de moi</p>
       <div class="about">
         <h2 class="reveal">Entrepreneure, multipotentielle, autodidacte.</h2>
         <p class="lead reveal" style="margin-top:1rem">Je m'appelle Love GOMBET. Depuis deux ans, je partage un message simple : connaître sa véritable identité change tout.</p>
-        <p class="body reveal d1">On ne construit rien de solide sur des blessures non guéries. La guérison est la première pierre — vient ensuite la découverte de ses talents, puis le passage à l'action.</p>
+        <p class="body reveal d1">On ne construit rien de solide sur des blessures non guéries. Révéler qui tu es, guérir ce qui doit l'être, puis agir : c'est le chemin que je propose.</p>
         <p class="body reveal d1">J'accompagne des profils variés : porteurs de projets, personnes en quête de sens, ou simplement d'un appui dans leurs démarches.</p>
       </div>
       <div class="conviction reveal">
@@ -395,19 +403,19 @@
     <div class="wrap">
       <p class="eyebrow reveal"><span class="n">02</span> Mon approche</p>
       <div class="section-head reveal">
-        <h2>Guérir, révéler, agir.</h2>
+        <h2>Révéler, guérir, agir.</h2>
         <p class="lead" style="margin-top:.8rem">Trois mouvements pour bâtir sur des fondations solides.</p>
       </div>
       <div class="steps">
         <div class="step reveal">
-          <div class="num"><span>1</span> Guérir</div>
-          <h3>Se libérer</h3>
-          <p>Un autre regard sur ton passé. Affronter tes peurs, soigner tes blessures.</p>
-        </div>
-        <div class="step reveal d1">
-          <div class="num"><span>2</span> Révéler</div>
+          <div class="num"><span>1</span> Révéler</div>
           <h3>Se connaître</h3>
           <p>Prendre conscience de qui tu es : tes valeurs, tes talents, tes dons.</p>
+        </div>
+        <div class="step reveal d1">
+          <div class="num"><span>2</span> Guérir</div>
+          <h3>Se libérer</h3>
+          <p>Un autre regard sur ton passé. Affronter tes peurs, soigner tes blessures.</p>
         </div>
         <div class="step reveal d2">
           <div class="num"><span>3</span> Agir</div>
@@ -423,7 +431,7 @@
     <div class="wrap">
       <p class="eyebrow reveal"><span class="n">03</span> L'écosystème Lorv3lle</p>
       <div class="section-head reveal">
-        <h2>Un accompagnement à chaque étape.</h2>
+        <h2>Un accompagnement personnalisé à chaque étape.</h2>
         <p class="lead" style="margin-top:.8rem">De la guérison intérieure à la réalisation de tes projets.</p>
       </div>
       <div class="eco-grid">
@@ -450,7 +458,7 @@
       </div>
       <div class="spirit reveal">
         <h3>L'accompagnement spirituel</h3>
-        <p>En dehors de mon activité professionnelle, je reste disponible pour qui souhaite connaître le Seigneur, retrouver une intimité de prière ou être soutenu dans sa foi — par message, vocal ou appel.</p>
+        <p>En dehors de mon activité professionnelle, je reste disponible pour qui souhaite connaître le Seigneur, retrouver une intimité de prière ou être soutenu dans sa foi. Par message, vocal ou appel.</p>
         <span class="free">Donné librement · sans tarif</span>
       </div>
     </div>
@@ -467,7 +475,8 @@
           <ul class="elkim-list">
             <li>Des temps de rencontre et d'échange entre membres.</li>
             <li><span><b>ELKIM Solidaire</b> — entraide pour les membres aux ressources modestes (France, sur justificatif).</span></li>
-            <li>Une adhésion ouverte en France comme à l'étranger.</li>
+            <li>Adhésion ouverte en France comme à l'étranger : <b>cotisation annuelle de 20 €</b>.</li>
+            <li>Seuls les membres bénéficient des actions de l'association.</li>
           </ul>
         </div>
         <div class="elkim-card reveal d1">
@@ -494,7 +503,7 @@
         </details>
         <details>
           <summary>Comment se passe le premier échange ?</summary>
-          <div class="ans">Il dure 45 min à 1 h, offert et sans engagement : on fait connaissance, on comprend ta demande et on choisit la formule qui te correspond.</div>
+          <div class="ans">Avant l'appel, je t'envoie un court questionnaire préparatoire. Dès que je le reçois, on programme un appel découverte gratuit de 30 min, sans engagement : j'écoute, je pose quelques questions pour saisir ta demande et je te propose la formule adaptée.</div>
         </details>
         <details>
           <summary>Le coaching est-il payant ?</summary>
@@ -510,7 +519,7 @@
         </details>
         <details>
           <summary>Quels moyens de paiement acceptes-tu ?</summary>
-          <div class="ans">Virement bancaire, PayPal et espèces.</div>
+          <div class="ans">Virement, espèces, chèques, Wero (06 67 72 20 36), <a href="https://www.paypal.me/GRlove" target="_blank" rel="noopener">PayPal</a>, Western Union, MoneyGram, Ria et Orange Money.</div>
         </details>
         <details>
           <summary>Quelle différence entre Lorv3lle et ELKIMIMPACT ?</summary>
@@ -523,10 +532,11 @@
   <!-- CTA STRIP -->
   <section class="cta-strip">
     <div class="wrap">
+      <span class="rose reveal" style="font-size:2rem;color:var(--gold-bright);display:inline-flex;margin-bottom:1rem" aria-hidden="true"><svg><use href="#rose"></use></svg></span>
       <p class="eyebrow reveal">On commence ?</p>
       <h2 class="reveal">Ton premier pas tient en un message.</h2>
-      <p class="sub reveal d1">Un échange offert, sans engagement, pour comprendre ta demande.</p>
-      <a class="btn btn-gold reveal d1" href="https://wa.me/33759500966?text=Bonjour%20Love%2C%20je%20souhaite%20r%C3%A9server%20mon%20premier%20%C3%A9change%20offert." target="_blank" rel="noopener">Réserver mon échange offert <span class="arw">→</span></a>
+      <p class="sub reveal d1">Un appel découverte de 30 min, offert et sans engagement — précédé d'un court questionnaire préparatoire.</p>
+      <a class="btn btn-gold reveal d1" href="https://wa.me/33759500966?text=Bonjour%20Love%2C%20je%20souhaite%20r%C3%A9server%20mon%20appel%20d%C3%A9couverte%20offert." target="_blank" rel="noopener">Réserver mon appel découverte offert <span class="arw">→</span></a>
     </div>
   </section>
 
@@ -586,7 +596,7 @@
   <div class="wrap">
     <div class="foot-cols">
       <div class="foot-col">
-        <div class="foot-brand">LORV<b>3</b>LLE</div>
+        <div class="foot-brand">LORV<b>3</b>LLE <span class="rose" style="font-size:1.1rem;color:var(--gold-bright);vertical-align:middle" aria-hidden="true"><svg><use href="#rose"></use></svg></span></div>
         <p class="foot-tag">Ton identité, la clé de ton impact.</p>
         <p class="foot-desc">Love GOMBET — Faith Coach &amp; Architecte d'impact. Coaching à distance, partout dans le monde.</p>
       </div>
@@ -652,6 +662,8 @@
     <p>Les textes, logos, visuels et vidéos du site sont la propriété de Love GOMBET / Lorv3lle, sauf mention contraire. Toute reproduction sans autorisation est interdite.</p>
     <h3>Données personnelles</h3>
     <p>Les informations transmises via le site servent uniquement à répondre à tes demandes. Elles ne sont ni vendues ni cédées. Tu peux demander leur consultation, leur modification ou leur suppression à lorv3lle.3@gmail.com.</p>
+    <h3>Médiateur de la consommation</h3>
+    <p>Conformément au Code de la consommation, un médiateur peut être saisi en cas de litige. Nom et coordonnées du médiateur : à compléter.</p>
   </div>
 </div>
 
